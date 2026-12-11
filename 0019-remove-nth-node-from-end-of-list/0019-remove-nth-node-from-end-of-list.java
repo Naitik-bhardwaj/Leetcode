@@ -13,20 +13,16 @@ class Solution {
         int size = 0;
         ListNode temp = head;
         while(temp != null){
-            
-            temp = temp.next;
             size++;
-        }
-        if(n==size){
-            return head.next;
+            temp = temp.next;
         }
         int i=0;
         ListNode prev = head;
-        while(i<size-n-1){
+        if(n == size) return head.next;
+        while(i < size-n-1){
             prev = prev.next;
             i++;
         }
-        
         prev.next = prev.next.next;
         return head;
     }
